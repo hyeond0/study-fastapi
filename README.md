@@ -5,10 +5,10 @@ FastAPI를 기초부터 실무 수준까지 체계적으로 학습하고 실습�
 ## 커리큘럼
 
 ### Section 1. FastAPI 시작하기 & 기본기 (`01-basics/` · `section/01-basics`)
-- [ ] **1-1.** ASGI(`uvicorn`) 동작 원리, 첫 API 작성, 자동 문서(`/docs`, `/redoc`)
-- [ ] **1-2.** Path / Query / Header 파라미터 & 타입 변환
-- [ ] **1-3.** HTTP 메서드와 상태코드(`status`)
-- [ ] **과제:** 인메모리 메모(Notes) 기본 API 구현
+- [x] **1-1.** ASGI(`uvicorn`) 동작 원리, 첫 API 작성, 자동 문서(`/docs`, `/redoc`)
+- [x] **1-2.** Path / Query / Header 파라미터 & 타입 변환
+- [x] **1-3.** HTTP 메서드와 상태코드(`status`)
+- [x] **과제:** 인메모리 메모(Notes) 기본 API 구현
 
 ### Section 2. Pydantic v2 모델링 & 데이터 검증 (`02-pydantic/` · `section/02-pydantic`)
 - [ ] **2-1.** `BaseModel`, `Field` 제약 조건, `422` 검증 에러 구조 이해
