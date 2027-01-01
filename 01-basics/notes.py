@@ -10,8 +10,8 @@ notes_db: dict[int, dict[str, str]] = {}
 
 @app.post("/notes", status_code=status.HTTP_201_CREATED)
 def create_notes(
-    title: Annotated[str, Query(min_length=0, max_length=50)],
-    content: Annotated[str, Query(min_length=0)],
+    title: Annotated[str, Query(min_length=1, max_length=50)],
+    content: Annotated[str, Query(min_length=1)],
 ) -> dict[str, int | str]:
     note_id = max(notes_db.keys(), default=0) + 1
     notes_db[note_id] = {"title": title, "content": content}
@@ -20,7 +20,7 @@ def create_notes(
 
 @app.get("/notes/{note_id}")
 def find_note(
-    note_id: Annotated[int, Path(ge=0, description="메모 ID")],
+    note_id: Annotated[int, Path(ge=1, description="메모 ID")],
 ) -> dict[str, int | str]:
     note = notes_db.get(note_id)
     if note is None:
@@ -41,7 +41,7 @@ def find_notes(
         return result
 
     for note_id, note in notes_db.items():
-        if note["title"] == q or note["content"] == q:
+        if q.lower() in note["title"].lower() or q.lower() in note["content"].lower():
             result.append({"id": note_id, **note})
     return result
 
@@ -49,8 +49,8 @@ def find_notes(
 @app.patch("/notes/{note_id}")
 def modify_note(
     note_id: Annotated[int, Path(ge=1, description="메모 ID")],
-    title: Annotated[str, Query(min_length=0)] = None,
-    content: Annotated[str, Query(min_length=0)] = None,
+    title: Annotated[str | None, Query(min_length=1, max_length=50)] = None,
+    content: Annotated[str | None, Query(min_length=1)] = None,
 ) -> dict[str, int | str]:
     note = notes_db.get(note_id)
     if note is None:
@@ -61,7 +61,6 @@ def modify_note(
         note["title"] = title
     if content is not None:
         note["content"] = content
-    notes_db[note_id] = note
     return {"id": note_id, **note}
 
 

@@ -61,7 +61,7 @@ def create_item(name: str) -> dict[str, int | str]:
     return {"id": new_id, "name": name}
 
 
-@app.delete("/items", status_code=status.HTTP_204_DELETED)
+@app.delete("/items/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_item(item_id: int) -> None:
     if item_id not in items_db:
         raise HTTPException(
